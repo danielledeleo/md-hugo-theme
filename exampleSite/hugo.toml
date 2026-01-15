@@ -1,0 +1,21 @@
+baseURL = "https://example.com/"
+title = "Markdown Export Theme"
+theme = "md-hugo-theme"
+
+disableKinds = ["taxonomy", "term", "sitemap", "RSS"]
+
+[outputs]
+  home = ["md"]
+  section = ["md"]
+  page = ["md"]
+
+[mediaTypes]
+  [mediaTypes."text/markdown"]
+    suffixes = ["md"]
+
+[outputFormats]
+  [outputFormats.md]
+    mediaType = "text/markdown"
+    baseName = "index"
+    isPlainText = true
+    notAlternative = true

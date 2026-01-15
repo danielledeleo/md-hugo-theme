@@ -1,0 +1,6 @@
+# Build output
+/output/
+
+# Hugo resources
+/resources/
+.hugo_build.lock
