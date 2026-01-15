@@ -1,4 +1,4 @@
-.PHONY: build clean test test-external help docker-build
+.PHONY: build clean test test-external help docker-build serve
 
 THEME_DIR := $(shell pwd)
 OUTPUT_DIR := $(THEME_DIR)/output
@@ -17,6 +17,7 @@ help:
 	@echo "Usage:"
 	@echo "  make docker-build   Build the Docker image"
 	@echo "  make build          Build exampleSite to output/"
+	@echo "  make serve          Serve exampleSite locally"
 	@echo "  make test           Build and display output for review"
 	@echo "  make clean          Remove build artifacts"
 	@echo ""
@@ -68,6 +69,19 @@ endif
 		--cleanDestinationDir
 	@echo "=== Build complete. Output in $(OUTPUT_DIR)/external ==="
 	@find $(OUTPUT_DIR)/external -name "*.md" | head -20
+
+# Serve the example site locally
+serve: docker-build
+	docker run --rm \
+		-v $(THEME_DIR):/src/themes/md-hugo-theme \
+		-v $(EXAMPLE_SITE):/src/site \
+		-p 1313:1313 \
+		$(DOCKER_IMAGE) \
+		server \
+		--source /src/site \
+		--themesDir /src/themes \
+		--theme md-hugo-theme \
+		--bind 0.0.0.0
 
 # Clean build artifacts
 clean:

@@ -5,7 +5,7 @@ theme = "md-hugo-theme"
 disableKinds = ["taxonomy", "term", "sitemap", "RSS"]
 
 [outputs]
-  home = ["md"]
+  home = ["html", "md"]
   section = ["md"]
   page = ["md"]
 

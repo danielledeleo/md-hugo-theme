@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Site.Title }} - Index</title>
+  <style>
+    body { font-family: monospace; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { margin-bottom: 0.5rem; }
+    .subtitle { color: #666; margin-bottom: 2rem; }
+    ul { list-style: none; padding-left: 1.5rem; }
+    ul ul { border-left: 1px solid #ddd; }
+    li { margin: 0.25rem 0; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>{{ .Site.Title }}</h1>
+  <p class="subtitle">Markdown files for LLM ingestion</p>
+
+  {{- define "tree" }}
+    {{- $currentPage := . }}
+    {{- $children := .Pages }}
+    {{- if $children }}
+    <ul>
+      {{- range $children }}
+      <li>
+        {{- $mdFormat := .OutputFormats.Get "md" }}
+        {{- if $mdFormat }}
+        <a href="{{ $mdFormat.Permalink }}">{{ .Title }}</a>
+        {{- else }}
+        {{ .Title }}
+        {{- end }}
+        {{- template "tree" . }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  {{- end }}
+
+  {{- template "tree" .Site.Home }}
+</body>
+</html>
