@@ -1,0 +1,9 @@
+name = "Markdown Export"
+license = "Apache-2.0"
+licenselink = "https://www.apache.org/licenses/LICENSE-2.0"
+description = "A Hugo theme that outputs clean Markdown instead of HTML, designed for LLM ingestion"
+tags = ["markdown", "export", "llm", "documentation"]
+min_version = "0.120.0"
+
+[author]
+  name = ""
